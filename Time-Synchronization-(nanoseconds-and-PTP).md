@@ -1,6 +1,24 @@
 # Origins/Background/…
 
-There are going to be (at least) two TRex instances running.  There will be exactly one receiver (TRex Rx) and one or more transmitter (Trex Tx).  That might be useful to saturate the TRex Rx's uplink.
+We came across this idea of testing network appliances slightly different than TRex authors originally designed it for.
+
+## Original TRex network testing
+
+The same TRex instance sends and receives test traffic (a.k.a. “kiełbasa”).  See the picture below.
+
+![TRex original](https://github.com/codilime/trex-core/blob/dev/doc/codilime/trex-origin.svg)
+
+## Testing in line
+
+Instead of making a testing loop, we strive to create a “linear layout” with one or more transmitters and a single receiver.  This approach leads to the idea of having not a single but multiple TRex instances and could prove to be useful e.g. in various cloud environments, providing enough traffic to saturate SUT etc.  The picture below illustrates this architecture.
+
+![TRex linear](https://github.com/codilime/trex-core/blob/dev/doc/codilime/trex-linear.svg)
+
+# The Problem
+
+Testing line/SUT latency requires a different approach than originally used in TRex.  One must be able to objectively timestamp packets being sent from TRex Tx and compare the timestamp with a reception time at TRex Rx.  This is why we implemented nanoseconds timestamping and PTP time synchronization.
+
+As there is one instance of traffic receiver, it should be a single source of truth for the time synchronization mechanisms.  So in our case **TRex Rx should be a PTP master**.
 
 # Additional TRex Configuration
 
@@ -67,8 +85,3 @@ What is very important here – it is user's responsibility to set this value co
   timesync_transport: "udp"
   timesync_interval: 2
 ```
-
-
-# Caveat
-
-As there is one instance of traffic receiver it is going to be a source of truth for the time synchronization.  In our case TRex Rx will be a PTP master.
