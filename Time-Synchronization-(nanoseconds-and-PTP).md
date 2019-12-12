@@ -6,6 +6,13 @@ There are going to be (at least) two TRex instances running.  There will be exac
 
 Four additional parameters are available for handling time synchronization.
 
+Command-line argument | YAML file parameter | Useful values   | Comment
+--------------------- | ------------------- | --------------- | -------
+latency-measurement   | latency_measurement | `"nanoseconds"` | 
+timesync-method       | timesync_method     | `"ptp"`         |
+timesync-transport    | timesync_transport  | `"udp"`         |
+timesync-interval     | timesync_interval   | `2`             | in seconds
+
 ## latency_measurement
 
 Defines what kind of timestamping is used in latency packets.
@@ -16,14 +23,53 @@ By default TRex uses CPU ticks.  This method is fast, quite controversial and co
 
 Defines if and how system clocks should be synchronized between TRex instances.
 
-This is something completely new in our TRex fork and is not implemented in any way in original TRex.  As [PTP](https://en.wikipedia.org/wiki/Precision_Time_Protocol) seems to be the best protocol for the job, so far it is the only one method implemented.  In order to use it use command-line parameter `--timesync-method ptp` or this value must be set in every `trex_cfg.yaml` file.
+This is something completely new in our TRex fork and is not implemented in any way in original TRex.  As [PTP](https://en.wikipedia.org/wiki/Precision_Time_Protocol) seems to be the best protocol for the job, so far it is the only one method implemented.  In order to use it, launch TRex with command-line parameter `--timesync-method ptp` or set this value in every `trex_cfg.yaml` file.
 
-Command-line argument | YAML file parameter | Useful values
---------------------- | ------------------- | ---------------
-latency-measurement   | latency_measurement | `"nanoseconds"`
-timesync-method       | timesync_method     | `"ptp"`
-timesync-transport    | timesync_transport  | `"udp"`
-timesync-interval     | timesync_interval   | `2`
+## timesync_transport
+
+Defines how PTP packets will be transported over network.
+
+There are two options available: PTP over Ethernet (default option) or PTP over UDP.  If for some reason the second is required, use command-line parameter `--timesync-transport udp` or set this value in every `trex_cfg.yaml` file.
+
+## timesync_interval
+
+Defines how often **PTP master** will initialize synchronization process (in seconds).  This parameter also determines if given TRex instance is going to be PTP master or slave.
+
+What is very important here – it is user's responsibility to set this value correctly as it only makes sense to have single PTP master instance running.  The value of this parameter defines how many seconds a PTP master will wait between consecutive synchronization processes.  Use command-line parameter `--timesync-interval 2` or set this value in corresponding `trex_cfg.yaml` file **to make particular TRex instance a PTP master**.
+
+## Example configuration files
+
+`trex_cfg.yaml` configuration files
+
+### TRex Tx / PTP Slave
+```
+- port_limit    : 2
+  version       : 2
+  low_end       : true
+  interfaces    : ["eth1", "dummy"]
+  port_info     :
+                 - ip         : 192.168.112.20
+                   default_gw : 192.168.112.10
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
+```
+
+### TRex Rx / PTP Master
+```
+- port_limit    : 2
+  version       : 2
+  low_end       : true
+  interfaces    : ["eth1", "dummy"]
+  port_info     :
+                 - ip         : 192.168.112.10
+                   default_gw : 192.168.112.20
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
+  timesync_interval: 2
+```
+
 
 # Caveat
 
