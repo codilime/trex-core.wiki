@@ -39,9 +39,7 @@ What is very important here – it is user's responsibility to set this value co
 
 ## Example configuration files
 
-`trex_cfg.yaml` configuration files
-
-### TRex Tx / PTP Slave
+### `trex_cfg.yaml` for TRex Tx / PTP Slave
 ```
 - port_limit    : 2
   version       : 2
@@ -55,7 +53,7 @@ What is very important here – it is user's responsibility to set this value co
   timesync_transport: "udp"
 ```
 
-### TRex Rx / PTP Master
+### `trex_cfg.yaml` for TRex Rx / PTP Master
 ```
 - port_limit    : 2
   version       : 2
