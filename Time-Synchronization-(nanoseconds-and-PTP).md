@@ -6,12 +6,12 @@ There are going to be (at least) two TRex instances running.  There will be exac
 
 Four additional parameters are available for handling time synchronization.  Those are:
 
-Parameter name       | Useful values
--------------------- | ---------------
-latency_measurement  | "nanoseconds"
-timesync_method      | "ptp"
-timesync_transport   | "udp" or "eth"
-timesync_interval    | 2
+Parameter name           | Useful values
+------------------------ | ---------------
+**latency_measurement**  | `"nanoseconds"`
+**timesync_method**      | `"ptp"`
+**timesync_transport**   | `"udp"`
+**timesync_interval**    | `2`
 
 **latency_measurement** Defines what kind of timestamping is used in latency packets. 
 
