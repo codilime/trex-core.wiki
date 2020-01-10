@@ -1,0 +1,51 @@
+= TRex (w/ Codilime patches) wiki
+:toc:
+
+
+= Prerequisites
+
+First get the patched TRex source code:
+
+[source]
+----
+$ git clone https://github.com/codilime/trex-core.git
+$ export TREX_CORE="`pwd`/trex-core"
+----
+
+Next make sure you have all the software required to build and test the TRex software.  For Ubuntu that would mean installing following packages:
+
+[source]
+----
+$ sudo apt install gcc g++ zlib1g-dev valgrind
+----
+
+
+= How to build TRex
+
+[source]
+----
+$ cd ${TREX_CORE}/linux_dpdk
+$ ./b configure   # only once
+$ ./b build
+----
+
+
+= How to build TRex Simulator 
+
+[source]
+----
+$ cd ${TREX_CORE}/linux
+$ ./b configure   # only once
+$ ./b build
+----
+
+
+
+Welcome to the codilime/trex-core wiki!
+
+
+
+
+
+This wiki is mainly focused on TRex's additional functionality (time synchronization), developed at
+https://codilime.com/[Codilime].  For more detailed information on TRex, please visit https://trex-tgn.cisco.com/trex/doc/index.html[TRex official documentation] or https://github.com/cisco-system-traffic-generator/trex-core/wiki[TRex wiki at GitHub].
