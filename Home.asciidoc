@@ -59,7 +59,11 @@ $ ./b build
 
 There are at least three options to configure TRex:
 
-1. https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[TRex command line options]
+1. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[command line options]
+
+2. with configuration file (default being `/etc/trex_cfg.yaml`)
+
+3. with API calls
 
 
 
