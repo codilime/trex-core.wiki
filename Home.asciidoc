@@ -67,7 +67,7 @@ $ ./t-rex-64 -i
 There are at least three options to configure TRex:
 
 1. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[command line options]
-2. with configuration file (default being `/etc/trex_cfg.yaml`)
+2. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`)
 3. with API calls
 
 More about running TRex at https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_running_trex_understanding_output[this site].
