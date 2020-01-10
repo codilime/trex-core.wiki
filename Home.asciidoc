@@ -1,10 +1,14 @@
-= TRex (w/ Codilime patches) wiki
-:toc:
+= TRex (with Codilime patches) wiki
 
+This is a wiki for https://github.com/cisco-system-traffic-generator/trex-core[TRex Traffic Generator] fork with some https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)[additional features] developed at https://codilime.com/[Codilime].  If you are interested in more detailed information on TRex, please visit https://trex-tgn.cisco.com/trex/doc/index.html[TRex official documentation] or https://github.com/cisco-system-traffic-generator/trex-core/wiki[TRex wiki at GitHub].
 
-= Prerequisites
+= Installation
 
-First get the patched TRex source code:
+Following are some basing steps to get you started with TRex.
+
+== Prerequisites
+
+Get the patched TRex source code:
 
 [source]
 ----
@@ -12,7 +16,7 @@ $ git clone https://github.com/codilime/trex-core.git
 $ export TREX_CORE="`pwd`/trex-core"
 ----
 
-Next make sure you have all the software required to build and test the TRex software.  For Ubuntu that would mean installing following packages:
+Make sure you have all the software required to build and test the TRex software.  For Ubuntu that would mean running:
 
 [source]
 ----
@@ -20,7 +24,7 @@ $ sudo apt install gcc g++ zlib1g-dev valgrind
 ----
 
 
-= How to build TRex
+== Building TRex
 
 [source]
 ----
@@ -29,8 +33,20 @@ $ ./b configure   # only once
 $ ./b build
 ----
 
+=== More options
 
-= How to build TRex Simulator 
+The default behaviour of the `./b configure` script can be modified by some additional parameters (use `./b --help` so see a list of them).  Following might prove useful:
+
+[source]
+----
+$./b configure --sanitized 
+$./b configure --gcc6
+$./b configure --no-mlx
+$./b configure --with-ntacc
+----
+
+
+== Building TRex Simulator 
 
 [source]
 ----
@@ -39,13 +55,12 @@ $ ./b configure   # only once
 $ ./b build
 ----
 
+= Running TRex
+
+There are at least three options to configure TRex:
+
+1. https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[TRex command line options]
 
 
-Welcome to the codilime/trex-core wiki!
 
 
-
-
-
-This wiki is mainly focused on TRex's additional functionality (time synchronization), developed at
-https://codilime.com/[Codilime].  For more detailed information on TRex, please visit https://trex-tgn.cisco.com/trex/doc/index.html[TRex official documentation] or https://github.com/cisco-system-traffic-generator/trex-core/wiki[TRex wiki at GitHub].
