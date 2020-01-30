@@ -1,0 +1,69 @@
+= Installation
+
+Following are some basing steps to get you started with TRex.
+
+== Prerequisites
+
+Get the patched TRex source code:
+
+[source]
+----
+$ git clone https://github.com/codilime/trex-core.git
+$ export TREX_CORE="`pwd`/trex-core"
+----
+
+Make sure you have all the software required to build and test the TRex software.  For Ubuntu that would mean running:
+
+[source]
+----
+$ sudo apt install gcc g++ zlib1g-dev valgrind
+----
+
+
+== Building TRex
+
+[source]
+----
+$ cd ${TREX_CORE}/linux_dpdk
+$ ./b configure   # only once
+$ ./b build
+----
+
+=== More options
+
+The default behaviour of the `./b configure` script can be modified by some additional parameters (use `./b --help` so see a list of them).  Following might prove useful:
+
+[source]
+----
+$./b configure --sanitized 
+$./b configure --gcc6
+$./b configure --no-mlx
+$./b configure --with-ntacc
+----
+
+
+== Building TRex Simulator 
+
+[source]
+----
+$ cd ${TREX_CORE}/linux
+$ ./b configure   # only once
+$ ./b build
+----
+
+
+= Running TRex
+
+[source]
+----
+$ cd ${TREX_CORE}/linux
+$ ./t-rex-64 -i
+----
+
+There are at least three options to configure TRex:
+
+1. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[command line options]
+2. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`)
+3. with API calls
+
+More about running TRex at https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_running_trex_understanding_output[this site].
