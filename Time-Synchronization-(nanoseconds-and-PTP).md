@@ -1,3 +1,7 @@
+# Important
+
+To be on the safe side, we assume that difference in servers' clocks does not exceed 5 minutes.
+
 # Origins/Background/…
 
 We came across this idea of testing network appliances slightly different than TRex authors originally designed it for.
