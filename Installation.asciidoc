@@ -60,6 +60,7 @@ Other network devices
 If you have network devices with DPDK-compatible driver it's best to use them, but TRex will also work with devices using kernel driver.
 
 Some basic configuration can look like this:
+*TRex Tx*
 [source]
 ----
 $ cat /etc/trex_cfg.yaml 
@@ -74,8 +75,26 @@ $ cat /etc/trex_cfg.yaml
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
-  timesync_interval: 2 # on TRex receiver node only!
 ----
+
+*TRex Rx*
+[source]
+----
+$ cat /etc/trex_cfg.yaml 
+- port_limit    : 2
+  version       : 2
+  low_end       : false
+  interfaces    : ["04:00.0", "dummy"]
+  stack         : "legacy"
+  port_info     :
+                - ip         : 192.168.111.2
+                  default_gw : 192.168.111.1
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
+  timesync_interval: 2
+----
+
 
 Some explanation:
 
