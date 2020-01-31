@@ -29,41 +29,76 @@ $ ./b configure   # only once
 $ ./b build
 ----
 
-=== More options
+=== More build options
 
-The default behaviour of the `./b configure` script can be modified by some additional parameters (use `./b --help` so see a list of them).  Following might prove useful:
+The default behaviour of the `./b configure` script can be modified by some additional parameters (use `./b --help` so see a list of them).
 
+= TRex configuration
+Trex configuration can be done using
+https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`)
+To configure TRex you should first identify ports:
 [source]
 ----
-$./b configure --sanitized 
-$./b configure --gcc6
-$./b configure --no-mlx
-$./b configure --with-ntacc
+$ cd ${TREX_CORE}/scripts
+$ sudo ./dpdk_setup_ports.py -s
+
+Network devices using DPDK-compatible driver
+============================================
+0000:04:00.0 'Ethernet 10G 2P X520 Adapter' drv=igb_uio unused=ixgbe,vfio-pci,uio_pci_generic
+
+Network devices using kernel driver
+===================================
+0000:01:00.0 '82599ES 10-Gigabit SFI/SFP+ Network Connection' if=eno1 drv=ixgbe unused=igb_uio,vfio-pci,uio_pci_generic 
+0000:01:00.1 '82599ES 10-Gigabit SFI/SFP+ Network Connection' if=eno2 drv=ixgbe unused=igb_uio,vfio-pci,uio_pci_generic 
+0000:04:00.1 'Ethernet 10G 2P X520 Adapter' if=enp4s0f1 drv=ixgbe unused=igb_uio,vfio-pci,uio_pci_generic 
+0000:08:00.0 'I350 Gigabit Network Connection' if=eno3 drv=igb unused=igb_uio,vfio-pci,uio_pci_generic 
+0000:08:00.1 'I350 Gigabit Network Connection' if=eno4 drv=igb unused=igb_uio,vfio-pci,uio_pci_generic *Active*
+
+Other network devices
+=====================
+<none>
 ----
 
+If you have network devices with DPDK-compatible driver it's best to use them, but TRex will also work with devices using kernel driver.
 
-== Building TRex Simulator 
-
+Some basic configuration can look like this:
 [source]
 ----
-$ cd ${TREX_CORE}/linux
-$ ./b configure   # only once
-$ ./b build
+$ cat /etc/trex_cfg.yaml 
+- port_limit    : 2
+  version       : 2
+  low_end       : false
+  interfaces    : ["04:00.0", "dummy"]
+  stack         : "legacy"
+  port_info     :
+                - ip         : 192.168.111.1
+                  default_gw : 192.168.111.2
+  memory        :
+                mbuf_64: 10483200
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
 ----
 
+Some explanation:
+`low_end`: you can enable low_end on docker, VM or laptop if needed
+`interfaces`: in here put interface obtained by dpdk_setup_ports script, you should have even number of interfaces but one of them can be dummy
+`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in multiple node mode default_gw should be address of the other TRex
+`memory`: this value can be decreased or removed in low end machines
+Following options are used for time synchronization setup (TODO add link)
+`latency_measurement`: In single node mode it's best to remove this option, TRex will then use processor ticks for measurement. In multinode scenario it should setup as `nanoseconds` to measure latency using clocks.
+`timesync_method`: `"ptp"` should be used when you want to synchronize your TRexes using PTP protocol, if clocks on your machines are synchronized you can skip this option
+`timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`
+If you don't have hardware timestamping support you can add
+`timesync_callbacks: "both"` option which will enable timestamping in dpdk callback functions
 
+More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html[Trex docs]: 
 = Running TRex
 
 [source]
 ----
-$ cd ${TREX_CORE}/linux
+$ cd ${TREX_CORE}/scripts/
 $ ./t-rex-64 -i
 ----
-
-There are at least three options to configure TRex:
-
-1. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_command_line_options[command line options]
-2. with https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`)
-3. with API calls
 
 More about running TRex at https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_running_trex_understanding_output[this site].
