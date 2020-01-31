@@ -37,7 +37,7 @@ Use software mode with [L2 PTP transport](https://github.com/codilime/trex-core/
 
 ### Explanation
 
-With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in order to achieve PTP communication running on L2 (Ethernet).  Without `--software` mode, PTP packets were not handled by TRex's RX.
+With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in order to achieve PTP communication running over L2 (Ethernet).  Without `--software` mode, PTP packets were not handled by TRex's RX.
 
 ### Further reading:
 * original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_appendix_software_mode.html
@@ -47,15 +47,20 @@ With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in orde
 
 ### Syntax
 
-TODO
+Using [TRex Stateless API](https://trex-tgn.cisco.com/trex/doc/cp_stl_docs/api/index.html) set the [port service mode](https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_port_service_mode):
+
+```python
+self.side_a.set_service_mode(ports=[0])
+self.side_b.set_service_mode(ports=[0])
+```
 
 ### Suggestion
 
-TODO
+Use for running [PTP over UDP](#ptp-over-udp).  This mode is not required for running PTP over L2.
 
 ### Explanation
 
-TODO
+With DPDK net_ixgbe NIC driver we have found this mode to be necessary in order to achieve PTP communication running over UDP. Without it, PTP packets were not handled by TRex's RX.
 
 ### Further reading:
 * original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_tutorial_port_layer_mode_configuration
@@ -78,7 +83,7 @@ Use for running [PTP over L2 frames](#ptp-over-l2).  This mode is not required f
 
 ### Explanation
 
-With DPDK net_ixgbe NIC driver we have found this mode to be necessary in order to achieve PTP communication running on L2 (Ethernet). Without it, PTP packets were not handled by TRex's RX.
+With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in order to achieve PTP communication running over L2 (Ethernet). Without it, PTP packets were not handled by TRex's RX.
 
 ### Further reading:
 * original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_tutorial_source_and_destination_mac_addresses
