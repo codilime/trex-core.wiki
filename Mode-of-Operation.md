@@ -50,6 +50,7 @@ With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in orde
 Using [TRex Stateless API](https://trex-tgn.cisco.com/trex/doc/cp_stl_docs/api/index.html) set the [port service mode](https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_port_service_mode):
 
 ```python
+# side_a and side_b are STLClient-s
 self.side_a.set_service_mode(ports=[0])
 self.side_b.set_service_mode(ports=[0])
 ```
@@ -73,6 +74,7 @@ With DPDK net_ixgbe NIC driver we have found this mode to be necessary in order 
 Using [TRex Stateless API](https://trex-tgn.cisco.com/trex/doc/cp_stl_docs/api/client_code.html) set port attribute to promiscuous:
 
 ```python
+# side_a and side_b are STLClient-s
 self.side_a.set_port_attr([0], promiscuous=True)
 self.side_b.set_port_attr([0], promiscuous=True)
 ```
