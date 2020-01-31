@@ -1,5 +1,3 @@
-= Installation
-
 Following are some basing steps to get you started with TRex. In multinode scenario you should follow instructions on every node.
 
 == Prerequisites
