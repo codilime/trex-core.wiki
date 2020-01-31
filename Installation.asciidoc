@@ -101,7 +101,7 @@ Following options are used for time synchronization setup (TODO add link)
 If you don't have hardware timestamping support you can add
 `timesync_callbacks: "both"` option which will enable timestamping in dpdk callback functions
 
-More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html[Trex docs]: 
+More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[Trex docs] 
 
 = Running TRex
 
