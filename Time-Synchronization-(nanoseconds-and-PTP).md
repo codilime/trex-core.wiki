@@ -8,7 +8,7 @@ We came across this idea of testing network appliances slightly different than T
 
 ## Original TRex network testing
 
-The same TRex instance sends and receives test traffic (a.k.a. “kiełbasa”).  See the picture below.
+The same TRex instance sends and receives test traffic.  See the picture below.
 
 ![TRex original](https://github.com/codilime/trex-core/blob/dev/doc/codilime/trex-origin.svg)
 
@@ -28,12 +28,13 @@ As there is one instance of traffic receiver, it should be a single source of tr
 
 Four additional parameters are available for handling time synchronization.
 
-Command-line argument | YAML file parameter | Useful values   | Comment
---------------------- | ------------------- | --------------- | -------
-latency-measurement   | latency_measurement | `"nanoseconds"` | 
-timesync-method       | timesync_method     | `"ptp"`         |
-timesync-transport    | timesync_transport  | `"udp"`         |
-timesync-interval     | timesync_interval   | `2`             | in seconds
+Command-line argument | YAML file parameter | Useful values          | Comment
+--------------------- | ------------------- | ---------------------- | -------
+latency-measurement   | latency_measurement | `"nanoseconds"`        | 
+timesync-method       | timesync_method     | `"ptp"`                |
+timesync-transport    | timesync_transport  | `"udp"`                |
+timesync-interval     | timesync_interval   | `2`                    | in seconds
+timesync-callbacks    | timesync_callbacks  | `"rx"`/`"tx"`/`"both"` |
 
 ## latency_measurement
 
@@ -58,6 +59,27 @@ There are two options available: PTP over Ethernet (default option) or PTP over 
 Defines how often **PTP master** will initialize synchronization process (in seconds).  This parameter also determines if given TRex instance is going to be PTP master or slave.
 
 What is very important here – it is user's responsibility to set this value correctly as it only makes sense to have single PTP master instance running.  The value of this parameter defines how many seconds a PTP master will wait between consecutive synchronization processes.  Use command-line parameter `--timesync-interval 2` or set this value in corresponding `trex_cfg.yaml` file **to make particular TRex instance a PTP master**.
+
+## timesync-callbacks
+
+Since it is not always the case for TRex to run on some more sophisticated NIC, we have implemented a fallback mechanism for timstamping PTP packets.  DPDK provides programmers with programmable callback methods which can be used to run specific code upon receiving (RX) or transmitting (TX) packets/frames.  Those feature are used for timestamping.
+
+`timesync-callbacks` parameter defines what kind of callbacks should be defined:
+
+Command-line argument    | YAML file parameter          | Meaning
+------------------------ | ---------------------------- | ------------------------
+`--timesync-callbacks 1` | `timesync_callbacks: "rx"`   | run RX callbacks
+`--timesync-callbacks 2` | `timesync_callbacks: "tx"`   | run TX callbacks
+`--timesync-callbacks 3` | `timesync_callbacks: "both"` | run RX and TX callbacks
+
+#### RX callback
+
+This callback stores the timestamp of incoming [PTP event messages](https://en.wikipedia.org/wiki/Precision_Time_Protocol#Protocol_details) (`t2` for _Sync_ and `t4` for _DelayReq_ PTP messages) in packet's `rte_mbuf.timestamp` field.
+
+#### TX callback
+
+Stores timestamps for outgoing [PTP event messages](https://en.wikipedia.org/wiki/Precision_Time_Protocol#Protocol_details) (`t1` for _Sync_ and `t3` for _DelayReq_ PTP messages) in timesync engine's `CTimesyncEngine.m_tx_timestamp` field.
+
 
 ## Example configuration files
 
