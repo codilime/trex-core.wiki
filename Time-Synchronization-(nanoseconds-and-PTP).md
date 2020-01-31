@@ -1,6 +1,6 @@
 # Origins/Background/…
 
-Original TRex traffic generator allows only to operate in single node mode. Because it's not always possible and useful to make a loopback we came across this idea to extend TRex to be able to operate also in multinode scenario.
+Original TRex traffic generator allows only to operate in single node mode. Because it's not always possible and useful to make a loopback we extended TRex to be able to operate also in multinode scenario.
 
 ## Original TRex network testing
 
