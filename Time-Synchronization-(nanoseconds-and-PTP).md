@@ -1,10 +1,6 @@
-# Important
-
-To be on the safe side, we assume that difference in servers' clocks does not exceed 5 minutes.
-
 # Origins/Background/…
 
-We came across this idea of testing network appliances slightly different than TRex authors originally designed it for.
+Original TRex traffic generator allows only to operate in single node mode. Because it's not always possible and useful to make a loopback we came across this idea to extend TRex to be able to operate also in multinode scenario.
 
 ## Original TRex network testing
 
@@ -115,3 +111,6 @@ Stores timestamps for outgoing [PTP event messages](https://en.wikipedia.org/wik
   timesync_interval: 2
   timesync-callbacks: "none"
 ```
+
+## Note
+To be on the safe side, we assume that difference in servers' clocks does not exceed 5 minutes.
