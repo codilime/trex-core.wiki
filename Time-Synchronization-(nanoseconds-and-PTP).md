@@ -64,6 +64,8 @@ What is very important here – it is user's responsibility to set this value co
 
 Since it is not always the case for TRex to run on some more sophisticated NIC, we have implemented a fallback mechanism for timstamping PTP packets.  DPDK provides programmers with programmable callback methods which can be used to run specific code upon receiving (RX) or transmitting (TX) packets/frames.  Those feature are used for timestamping.
 
+Keep in mind, callbacks are quite expensive tasks from performance perspective.  Use sparingly, probably as a last resort.
+
 `timesync-callbacks` parameter defines what kind of callbacks should be defined:
 
 Command-line argument    | YAML file parameter          | Meaning
@@ -95,6 +97,7 @@ Stores timestamps for outgoing [PTP event messages](https://en.wikipedia.org/wik
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
+  timesync-callbacks: "none"
 ```
 
 ### `trex_cfg.yaml` for TRex Rx / PTP Master
@@ -110,4 +113,5 @@ Stores timestamps for outgoing [PTP event messages](https://en.wikipedia.org/wik
   timesync_method: "ptp"
   timesync_transport: "udp"
   timesync_interval: 2
+  timesync-callbacks: "none"
 ```
