@@ -74,6 +74,7 @@ $ cat /etc/trex_cfg.yaml
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
+  timesync_interval: 2 # on TRex receiver node only!
 ----
 
 Some explanation:
@@ -91,6 +92,8 @@ Following options are used for time synchronization setup. More info about time 
 `timesync_method`: `"ptp"` should be used when you want to synchronize your TRexes using PTP protocol, if clocks on your machines are synchronized you can skip this option
 
 `timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`
+
+`timesync_interval`: Should be defined only on TRex receiver node which would be PTP master in our case. Value determines how often PTP synchronization will occur
 
 If you don't have hardware timestamping support you can add
 `timesync_callbacks: "both"` option which will enable timestamping in dpdk callback functions
