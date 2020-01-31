@@ -81,18 +81,28 @@ $ cat /etc/trex_cfg.yaml
 ----
 
 Some explanation:
+
 `low_end`: you can enable low_end on docker, VM or laptop if needed
+
 `interfaces`: in here put interface obtained by dpdk_setup_ports script, you should have even number of interfaces but one of them can be dummy
+
 `port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in multiple node mode default_gw should be address of the other TRex
+
 `memory`: this value can be decreased or removed in low end machines
+
 Following options are used for time synchronization setup (TODO add link)
+
 `latency_measurement`: In single node mode it's best to remove this option, TRex will then use processor ticks for measurement. In multinode scenario it should setup as `nanoseconds` to measure latency using clocks.
+
 `timesync_method`: `"ptp"` should be used when you want to synchronize your TRexes using PTP protocol, if clocks on your machines are synchronized you can skip this option
+
 `timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`
+
 If you don't have hardware timestamping support you can add
 `timesync_callbacks: "both"` option which will enable timestamping in dpdk callback functions
 
 More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html[Trex docs]: 
+
 = Running TRex
 
 [source]
