@@ -73,8 +73,6 @@ $ cat /etc/trex_cfg.yaml
   port_info     :
                 - ip         : 192.168.111.1
                   default_gw : 192.168.111.2
-  memory        :
-                mbuf_64: 10483200
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
@@ -87,8 +85,6 @@ Some explanation:
 `interfaces`: in here put interface obtained by dpdk_setup_ports script, you should have even number of interfaces but one of them can be dummy
 
 `port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in multiple node mode default_gw should be address of the other TRex
-
-`memory`: this value can be decreased or removed in low end machines
 
 Following options are used for time synchronization setup (TODO add link)
 
