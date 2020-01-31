@@ -1,6 +1,6 @@
 = Installation
 
-Following are some basing steps to get you started with TRex.
+Following are some basing steps to get you started with TRex. In multinode scenario you should follow instructions on every node.
 
 == Prerequisites
 
@@ -84,7 +84,7 @@ Some explanation:
 
 `interfaces`: in here put interface obtained by dpdk_setup_ports script, you should have even number of interfaces but one of them can be dummy
 
-`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in multiple node mode default_gw should be address of the other TRex
+`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in 2 node mode default_gw should be address of the other TRex. On the second TRex it should be opposite.
 
 Following options are used for time synchronization setup (TODO add link)
 
@@ -111,4 +111,8 @@ More about running TRex at https://trex-tgn.cisco.com/trex/doc/trex_manual.html#
 
 = More informations
 
-Take a look at https://github.com/codilime/trex-core/wiki/Mode-of-Operation[Mode of Operation] page to learn more about TRex modes and options
+Take a look at https://github.com/codilime/trex-core/wiki/Mode-of-Operation[Mode of Operation] page to learn more about TRex modes and options.
+
+If you're familiar with ansible you can also use https://github.com/codilime/trex-ansible[TRex ansible] installer which allows you to automatically install trex on your machines.  
+
+
