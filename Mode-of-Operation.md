@@ -2,13 +2,32 @@ There is a lot of knobs and switches that make TRex even more shine as a general
 
 Disclaimer: we have been testing this solution with Intel X520-DA2 NICs (`8086:7b11`).  Bear in mind things might be different with other cards.
 
+# Working scenarios
+
+Getting PTP to work out turns to be a non-trivial operation.  Here what we found to be working in our test environments.
+
+### PTP over L2
+
+In order to use PTP over L2 (Ethernet) frames, without IP and UDP, TRex should be run with following configuration:
+* [software mode](#software-mode)
+* [promiscuous mode](#promiscuous-mode)
+* [L2 PTP transport](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync_transport)
+
+### PTP over UDP
+
+In order to use PTP over UDP, TRex should be run with following:
+* [service mode](#service-mode)
+* [UDP PTP transport](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync_transport)
+* might require using [timesync callbacks](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync-callbacks)
+
+
 # Software mode
 
 ### Syntax
 
 Run a TRex instance with `--software` parameter:
 
-```
+```shell
 $ ./t-rex-64 --software
 ```
 
@@ -24,16 +43,43 @@ With DPDK `net_ixgbe` NIC driver we have found this mode to be necessary in orde
 * original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_appendix_software_mode.html
 
 
-# Stack
-
-TODO
-
-
 # Service Mode
 
+### Syntax
+
 TODO
+
+### Suggestion
+
+TODO
+
+### Explanation
+
+TODO
+
+### Further reading:
+* original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_tutorial_port_layer_mode_configuration
 
 
 # Promiscuous Mode
 
-TODO
+### Syntax
+
+Using [TRex Stateless API](https://trex-tgn.cisco.com/trex/doc/cp_stl_docs/api/client_code.html) set port attribute to promiscuous:
+
+```python
+self.side_a.set_port_attr([0], promiscuous=True)
+self.side_b.set_port_attr([0], promiscuous=True)
+```
+
+### Suggestion
+
+Use for running [PTP over L2 frames](#ptp-over-l2).  This mode is not required for running PTP over UDP.
+
+### Explanation
+
+With DPDK net_ixgbe NIC driver we have found this mode to be necessary in order to achieve PTP communication running on L2 (Ethernet). Without it, PTP packets were not handled by TRex's RX.
+
+### Further reading:
+* original TRex documentation: https://trex-tgn.cisco.com/trex/doc/trex_stateless.html#_tutorial_source_and_destination_mac_addresses
+* Wikipedia article on promiscuous mode https://en.wikipedia.org/wiki/Promiscuous_mode
