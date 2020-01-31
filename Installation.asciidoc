@@ -1,4 +1,4 @@
-Following are some basing steps to get you started with TRex. In multinode scenario you should follow instructions on every node.
+Following are some basing steps to get you started with TRex. In a multinode scenario you should follow these instructions on every node.
 
 == Prerequisites
 
@@ -32,9 +32,9 @@ $ ./b build
 The default behaviour of the `./b configure` script can be modified by some additional parameters (use `./b --help` so see a list of them).
 
 = TRex configuration
-Trex configuration can be done using
-https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`)
-To configure TRex you should first identify ports:
+TRex is first and formost configured with its
+https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[configuration file] (default one being `/etc/trex_cfg.yaml`).
+In order to configure TRex you should identify ports first:
 [source]
 ----
 $ cd ${TREX_CORE}/scripts
@@ -57,7 +57,7 @@ Other network devices
 <none>
 ----
 
-If you have network devices with DPDK-compatible driver it's best to use them, but TRex will also work with devices using kernel driver.
+If you have network devices with DPDK-compatible driver, it is best to use them, but TRex will also work with devices using Linux kernel drivers.
 
 Some basic configuration can look like this:
 *TRex Tx*
@@ -96,26 +96,25 @@ $ cat /etc/trex_cfg.yaml
 ----
 
 
-Some explanation:
+Some explanation:  
 
-`low_end`: you can enable low_end on docker, VM or laptop if needed
+`low_end`: you can enable low_end on docker, VM or laptop if needed;
 
-`interfaces`: in here put interface obtained by dpdk_setup_ports script, you should have even number of interfaces but one of them can be dummy
+`interfaces`: put interface obtained by `dpdk_setup_ports.py` script in here, you should have even number of interfaces but one of them can be dummy;
 
-`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in 2 node mode default_gw should be address of the other TRex. On the second TRex it should be opposite.
+`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in 2 node mode, default_gw should be the address of the other TRex instance.  On the second TRex node, it should be the opposite.
 
 Following options are used for time synchronization setup. More info about time synchronization in Trex can be found https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)[here]
 
-`latency_measurement`: In single node mode it's best to remove this option, TRex will then use processor ticks for measurement. In multinode scenario it should setup as `nanoseconds` to measure latency using clocks.
+`latency_measurement`: in single node mode it is best to remove this option, TRex will then use processor ticks for measurement; in multinode scenario, it should be set up as `nanoseconds` to measure latency using realtime clocks;
 
-`timesync_method`: `"ptp"` should be used when you want to synchronize your TRexes using PTP protocol, if clocks on your machines are synchronized you can skip this option
+`timesync_method`: `"ptp"` should be used when you want to synchronise your TRex-es using PTP protocol, if clocks on your machines are well-synchronised, you can skip this option;
 
-`timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`
+`timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`;
 
-`timesync_interval`: Should be defined only on TRex receiver node which would be PTP master in our case. Value determines how often PTP synchronization will occur
+`timesync_interval`: should be defined only on TRex receiver node which would be PTP master; determines how often PTP synchronization will occur (in seconds).
 
-If you don't have hardware timestamping support you can add
-`timesync_callbacks: "both"` option which will enable timestamping in dpdk callback functions
+If DPDK driver for your NIC does not support hardware timestamping, you can add `timesync_callbacks: "both"` option which will enable timestamping with DPDK callback functions.  However https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync-callbacks[use this one very carefully] as it significantly degrades performance.
 
 More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[Trex docs] 
 
