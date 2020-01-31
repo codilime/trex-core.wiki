@@ -112,3 +112,7 @@ $ ./t-rex-64 -i
 ----
 
 More about running TRex at https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_running_trex_understanding_output[this site].
+
+= More informations
+
+Take a look at https://github.com/codilime/trex-core/wiki/Mode-of-Operation[Mode of Operation] page to learn more about TRex modes and options
