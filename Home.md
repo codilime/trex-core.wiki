@@ -1,6 +1,6 @@
-# Multiple node TRex wiki [WIP]
+# Multinode TRex wiki [WIP]
 
-This is a wiki for [TRex Traffic Generator](https://github.com/cisco-system-traffic-generator/trex-core) fork with some [additional features](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)) developed at [Codilime](https://codilime.com/) which are allowing to run trex in multiple nodes scenario. If you are interested in more detailed information on TRex, please visit [TRex official documentation](https://trex-tgn.cisco.com/trex/doc/index.html) or [TRex wiki at GitHub](https://github.com/cisco-system-traffic-generator/trex-core/wiki).
+This is a wiki for [TRex Traffic Generator](https://github.com/cisco-system-traffic-generator/trex-core) fork with some [additional features](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)) developed at [Codilime](https://codilime.com/) which are allowing to run trex in multinode scenario. If you are interested in more detailed information on TRex, please visit [TRex official documentation](https://trex-tgn.cisco.com/trex/doc/index.html) or [TRex wiki at GitHub](https://github.com/cisco-system-traffic-generator/trex-core/wiki).
 
 ## Why Multiple nodes
 TRex is very powerful, open source traffic generator with many features available, but it has one big drawback: it can be run only in single node, loopback mode.
