@@ -59,7 +59,73 @@ Other network devices
 
 If you have network devices with DPDK-compatible driver, it is best to use them, but TRex will also work with devices using Linux kernel drivers.
 
-Some basic configuration can look like this:
+Some basic configuration for 2 trex nodes in *same network* can look like this:
+
+*TRex Tx (transmitter)* 
+[source]
+----
+$ cat /etc/trex_cfg.yaml 
+- port_limit    : 2
+  version       : 2
+  low_end       : false
+  interfaces    : ["04:00.0", "dummy"]
+  stack         : "legacy"
+  port_info     :
+                - ip          : 192.168.111.1
+                  default_gw  : 192.168.111.2
+                  ptp_ip_dest : 192.168.111.2
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
+----
+
+*TRex Rx (receiver)*
+[source]
+----
+$ cat /etc/trex_cfg.yaml 
+- port_limit    : 2
+  version       : 2
+  low_end       : false
+  interfaces    : ["04:00.0", "dummy"]
+  stack         : "legacy"
+  port_info     :
+                - ip          : 192.168.111.2
+                  default_gw  : 192.168.111.1
+                  ptp_ip_dest : 192.168.111.1
+  latency_measurement: "nanoseconds"
+  timesync_method: "ptp"
+  timesync_transport: "udp"
+  timesync_interval: 2
+----
+
+
+Some explanation:  
+
+`low_end`: you can enable low_end on docker, VM or laptop if needed;
+
+`interfaces`: put interface obtained by `dpdk_setup_ports.py` script in here, you should have even number of interfaces but one of them can be dummy;
+
+`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in 2 node mode, default_gw should be the address of the other TRex instance if other TRex node is in the same network.  On the second TRex node, it should be the opposite. `ptp_ip_dest` should also be address of the opposite TRex
+
+Following options are used for time synchronization setup. More info about time synchronization in Trex can be found https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)[here]
+
+`latency_measurement`: in single node mode it is best to remove this option, TRex will then use processor ticks for measurement; in multinode scenario, it should be set up as `nanoseconds` to measure latency using realtime clocks;
+
+`timesync_method`: `"ptp"` should be used when you want to synchronise your TRex-es using PTP protocol, if clocks on your machines are well-synchronised, you can skip this option;
+
+`timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`;
+
+`timesync_interval`: should be defined only on TRex receiver node which would be PTP master; determines how often PTP synchronization will occur (in seconds).
+
+If DPDK driver for your NIC does not support hardware timestamping, you can add `timesync_callbacks: "both"` option which will enable timestamping with DPDK callback functions.  However https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync-callbacks[use this one very carefully] as it significantly degrades performance.
+
+More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[Trex docs]
+
+
+If you have 2 TRex nodes in *2 different networks* your configuration can look like this:
+
+Some basic configuration for 2 trex nodes in same network can look like this:
+
 *TRex Tx*
 [source]
 ----
@@ -70,8 +136,9 @@ $ cat /etc/trex_cfg.yaml
   interfaces    : ["04:00.0", "dummy"]
   stack         : "legacy"
   port_info     :
-                - ip         : 192.168.111.1
-                  default_gw : 192.168.111.2
+                - ip          : 192.168.111.100
+                  default_gw  : 192.168.111.1
+                  ip_dest     : 192.168.222.100
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
@@ -87,36 +154,17 @@ $ cat /etc/trex_cfg.yaml
   interfaces    : ["04:00.0", "dummy"]
   stack         : "legacy"
   port_info     :
-                - ip         : 192.168.111.2
-                  default_gw : 192.168.111.1
+                - ip          : 192.168.222.100
+                  default_gw  : 192.168.222.1
+                  ptp_ip_dest : 192.168.111.100
   latency_measurement: "nanoseconds"
   timesync_method: "ptp"
   timesync_transport: "udp"
   timesync_interval: 2
 ----
 
+Difference is in port addressation. `ip` should be address of your TRex node, `default_gw` should be address of gateway on your network, `ptp_ip_dest` should be address of opposite TRex
 
-Some explanation:  
-
-`low_end`: you can enable low_end on docker, VM or laptop if needed;
-
-`interfaces`: put interface obtained by `dpdk_setup_ports.py` script in here, you should have even number of interfaces but one of them can be dummy;
-
-`port_info`: ip is the IP address on interface "04:00.0", if you're running TRex in 2 node mode, default_gw should be the address of the other TRex instance.  On the second TRex node, it should be the opposite.
-
-Following options are used for time synchronization setup. More info about time synchronization in Trex can be found https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)[here]
-
-`latency_measurement`: in single node mode it is best to remove this option, TRex will then use processor ticks for measurement; in multinode scenario, it should be set up as `nanoseconds` to measure latency using realtime clocks;
-
-`timesync_method`: `"ptp"` should be used when you want to synchronise your TRex-es using PTP protocol, if clocks on your machines are well-synchronised, you can skip this option;
-
-`timesync_transport`: PTP can work either in L2 mode (default) or `"udp"`;
-
-`timesync_interval`: should be defined only on TRex receiver node which would be PTP master; determines how often PTP synchronization will occur (in seconds).
-
-If DPDK driver for your NIC does not support hardware timestamping, you can add `timesync_callbacks: "both"` option which will enable timestamping with DPDK callback functions.  However https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync-callbacks[use this one very carefully] as it significantly degrades performance.
-
-More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[Trex docs] 
 
 = Running TRex
 
