@@ -121,10 +121,8 @@ If DPDK driver for your NIC does not support hardware timestamping, you can add 
 
 More informations about trex configuration can be found in https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_platform_yaml_cfg_argument[Trex docs]
 
-
+---
 If you have 2 TRex nodes in *2 different networks* your configuration can look like this:
-
-Some basic configuration for 2 trex nodes in same network can look like this:
 
 *TRex Tx*
 [source]
