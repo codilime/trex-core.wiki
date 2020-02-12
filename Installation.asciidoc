@@ -14,7 +14,7 @@ Make sure you have all the software required to build and test the TRex software
 
 [source]
 ----
-$ sudo apt install gcc g++ zlib1g-dev valgrind python3-distutils make
+$ sudo apt install gcc g++ zlib1g-dev python3-distutils make
 ----
 
 
