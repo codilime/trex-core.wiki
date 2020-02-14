@@ -1,8 +1,10 @@
 There is a lot of knobs and switches that make TRex even more shine as a general purpose traffic generator.  And this is even more true for NICs that can be handled with DPDK.  We looked some of them up and tested with various load (playing with PPS mainly).  Here is a small summary of what did we find out.
 
+# Running TRex on dedicated servers
+
 Disclaimer: we have been testing this solution with Intel X520-DA2 NICs (`8086:7b11`).  Bear in mind things might be different with other cards.
 
-# Working scenarios
+## Working scenarios
 
 Getting PTP to work out turns to be a non-trivial operation.  Here what we found to be working in our test environments.
 
@@ -20,6 +22,20 @@ In order to use PTP over UDP, TRex should be run with following:
 * [UDP PTP transport](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync_transport)
 * might require using [timesync callbacks](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync-callbacks)
 
+###
+
+# Running TRex in cloud
+We tested TRex on Google Cloud Platform using 2 machines on different regions (US and West Europe) on GCP with params:
+* machine type: c2-standard-4 (4 vCPUs, 16 GB memory)
+* 24 GB disk
+* image: ubuntu-1804-bionic-v20200129a
+* 2 interfaces per each machine (1 default + 1 additional)
+
+In order to properly measure latency TRex should be run with following configuration:
+* [software mode](#software-mode)
+
+To use PTP you should add also:
+* [UDP PTP transport](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)#timesync_transport)
 
 # Software mode
 
