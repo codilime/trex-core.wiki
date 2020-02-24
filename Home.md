@@ -1,4 +1,4 @@
-# Multinode TRex wiki [WIP]
+# Multinode TRex wiki
 
 This is a wiki for [TRex Traffic Generator](https://github.com/cisco-system-traffic-generator/trex-core) fork with some [additional features](https://github.com/codilime/trex-core/wiki/Time-Synchronization-(nanoseconds-and-PTP)) developed at [Codilime](https://codilime.com/) which are allowing to run trex in multinode scenario. If you are interested in more detailed information on TRex, please visit [TRex official documentation](https://trex-tgn.cisco.com/trex/doc/index.html) or [TRex wiki at GitHub](https://github.com/cisco-system-traffic-generator/trex-core/wiki).
 
@@ -20,7 +20,7 @@ However, such configuration brings challenges like how to measure latency proper
 If you would like to try this setup here is the link with installation procedure described: [Multiple node Trex installation](https://github.com/codilime/trex-core/wiki/Installation)
 
 ## Testing
-If you would like to execute some tests using TRex generator we provided scripts to make it easier. You can find them here (TODO add link)
+If you would like to execute some tests using TRex generator we provided scripts to make it easier. You can find them [here](https://github.com/codilime/trextestdirector)
 
 
 
