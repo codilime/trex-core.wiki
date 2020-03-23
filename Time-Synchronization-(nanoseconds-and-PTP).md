@@ -18,7 +18,7 @@ Instead of making a testing loop, we strive to create a “linear layout” with
 
 Testing line/SUT latency requires a different approach than originally used in TRex.  One must be able to objectively timestamp packets being sent from TRex Tx and compare the timestamp with a reception time at TRex Rx.  This is why we implemented nanoseconds timestamping and PTP time synchronization.
 
-As there is one instance of traffic receiver, it should be a single source of truth for the time synchronization mechanisms.  So in our case **TRex Rx should be a PTP master**.
+As there is one instance of traffic receiver, it should be a single source of truth for the time synchronization mechanisms.  As we always have only one **TRex Rx instance, it should be a PTP master**.
 
 # Additional TRex Configuration
 
@@ -58,7 +58,7 @@ There are two options available: PTP over Ethernet (default option) or PTP over 
 
 Defines how often **PTP master** will initialize synchronization process (in seconds).  This parameter also determines if given TRex instance is going to be PTP master or slave.
 
-What is very important here – it is user's responsibility to set this value correctly as it only makes sense to have single PTP master instance running.  The value of this parameter defines how many seconds a PTP master will wait between consecutive synchronization processes.  Use command-line parameter `--timesync-interval 2` or set this value in corresponding `trex_cfg.yaml` file **to make particular TRex instance a PTP master**.
+What is very important here – it is user's responsibility to set this value correctly as it only makes sense to have single PTP master instance running (also keep in mind that it should be the same machine as TRex RX).  The value of this parameter defines how many seconds a PTP master will wait between consecutive synchronization processes.  Use command-line parameter `--timesync-interval 2` or set this value in corresponding `trex_cfg.yaml` file **to make particular TRex instance a PTP master**.
 
 ### timesync-callbacks
 
