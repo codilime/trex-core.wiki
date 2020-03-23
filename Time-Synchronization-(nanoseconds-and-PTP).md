@@ -18,7 +18,7 @@ Instead of making a testing loop, we strive to create a “linear layout” with
 
 Testing line/SUT latency requires a different approach than originally used in TRex.  One must be able to objectively timestamp packets being sent from TRex Tx and compare the timestamp with a reception time at TRex Rx.  This is why we implemented nanoseconds timestamping and PTP time synchronization.
 
-As there is one instance of traffic receiver, it should be a single source of truth for the time synchronization mechanisms.  As we always have only one **TRex Rx instance, it should be a PTP master**.
+As there is one instance of traffic receiver, it should be a single source of truth for the time synchronization mechanisms.  Due to current architecture limitation **the TRex instance that is sending latency packets (Tx) must be also a PTP slave**.
 
 # Additional TRex Configuration
 
